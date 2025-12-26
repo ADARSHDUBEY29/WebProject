@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - EduGlobal Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', 
+                        'secondary-gray': '#f4f7f9',
+                        'accent-yellow': '#facc15',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-secondary-gray min-h-screen">
+    <!-- Include Header for consistent navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5l8 4.5v5l-8 4.5-8-4.5v-5l8-4.5zM12 6.5L4 11M12 6.5v12M20 11l-8-4.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 11l-4 2.5-4-2.5"/></svg>
+                <span class="text-2xl font-extrabold text-primary-blue">EduGlobal Hub</span>
+            </div>
+            <nav class="hidden md:flex space-x-6 text-gray-600 font-medium">
+                <a href="index.html" class="hover:text-primary-blue pb-1 transition duration-150">Home</a>
+                <a href="categories.html" class="hover:text-primary-blue transition duration-150">Categories</a>
+                <a href="admin.html" class="text-primary-blue border-b-2 border-primary-blue pb-1 transition duration-150">Teachers/Admin</a>
+            </nav>
+            <a href="profile.html" class="bg-primary-blue text-white p-2 rounded-full hover:bg-blue-800 transition duration-150" title="Profile/Admin">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-primary-blue focus:outline-none">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-1 bg-white border-t">
+            <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Home</a>
+            <a href="categories.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Categories</a>
+            <a href="admin.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary-blue bg-blue-50">Teachers/Admin</a>
+            <a href="profile.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">My Profile</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Teacher & Administrator Dashboard</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Dashboard Menu -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg h-full">
+                <h2 class="text-xl font-semibold text-gray-700 mb-4">Management Tools</h2>
+                <nav class="space-y-2">
+                    <button onclick="showSection('upload')" class="w-full text-left p-3 rounded-lg bg-primary-blue text-white font-medium hover:bg-blue-800 transition duration-150 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M11 3a1 1 0 100 2h2.586l-6.293 6.293a1 1 0 101.414 1.414L15 6.414V9a1 1 0 102 0V4a1 1 0 00-1-1h-5z" /><path d="M5 5a2 2 0 00-2 2v8a2 2 0 002 2h8a2 2 0 002-2v-3a1 1 0 10-2 0v3H5V7h3a1 1 0 000-2H5z" /></svg>
+                        <span>Upload New Resource</span>
+                    </button>
+                    <button onclick="showSection('manage')" class="w-full text-left p-3 rounded-lg text-gray-700 font-medium hover:bg-gray-100 transition duration-150 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
+                        <span>Manage Submissions</span>
+                    </button>
+                    <button onclick="showSection('stats')" class="w-full text-left p-3 rounded-lg text-gray-700 font-medium hover:bg-gray-100 transition duration-150 flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" /></svg>
+                        <span>Usage Statistics</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Content Display Area -->
+            <div id="admin-content" class="lg:col-span-3 bg-white p-8 rounded-xl shadow-lg border-l-4 border-accent-yellow">
+                <!-- Default Content: Upload Form -->
+                <h2 class="text-2xl font-bold text-primary-blue mb-4">Upload New Resource</h2>
+                <p class="text-gray-600 mb-6">Use this form to add a new study guide, textbook, or research paper to the central library.</p>
+                
+                <form onsubmit="handleUpload(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="resource-title" class="block text-sm font-medium text-gray-700">Title</label>
+                            <input type="text" id="resource-title" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                        </div>
+                        <div>
+                            <label for="resource-category" class="block text-sm font-medium text-gray-700">Category</label>
+                            <select id="resource-category" class="w-full px-3 py-2 border border-gray-300 rounded-lg">
+                                <option>Study Guide</option>
+                                <option>Textbook</option>
+                                <option>Research Paper</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="resource-file" class="block text-sm font-medium text-gray-700">Upload File (PDF/DOC)</label>
+                            <input type="file" id="resource-file" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50">
+                        </div>
+                    </div>
+                    <button type="submit" class="mt-6 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-300">Submit for Review</button>
+                    <p id="upload-message" class="text-sm text-green-600 mt-2 hidden"></p>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Check authentication on load
+        if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        // Simulates section switching in the dashboard
+        function showSection(section) {
+            const contentDiv = document.getElementById('admin-content');
+            let htmlContent = '';
+            
+            // NOTE: In a real application, this would load content dynamically.
+            if (section === 'upload') {
+                htmlContent = `
+                    <h2 class="text-2xl font-bold text-primary-blue mb-4">Upload New Resource</h2>
+                    <p class="text-gray-600 mb-6">Use this form to add a new study guide, textbook, or research paper to the central library.</p>
+                    <form onsubmit="handleUpload(event)">
+                        <div class="space-y-4">
+                            <div><label for="resource-title" class="block text-sm font-medium text-gray-700">Title</label><input type="text" id="resource-title" class="w-full px-3 py-2 border border-gray-300 rounded-lg"></div>
+                            <div><label for="resource-category" class="block text-sm font-medium text-gray-700">Category</label><select id="resource-category" class="w-full px-3 py-2 border border-gray-300 rounded-lg"><option>Study Guide</option><option>Textbook</option><option>Research Paper</option><option>Other</option></select></div>
+                            <div><label for="resource-file" class="block text-sm font-medium text-gray-700">Upload File (PDF/DOC)</label><input type="file" id="resource-file" class="w-full px-3 py-2 border border-gray-300 rounded-lg bg-gray-50"></div>
+                        </div>
+                        <button type="submit" class="mt-6 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition duration-300">Submit for Review</button>
+                        <p id="upload-message" class="text-sm text-green-600 mt-2 hidden"></p>
+                    </form>
+                `;
+            } else if (section === 'manage') {
+                htmlContent = `
+                    <h2 class="text-2xl font-bold text-primary-blue mb-4">Manage Pending Submissions</h2>
+                    <p class="text-gray-600 mb-6">Approve, reject, or edit resources submitted by other users/teachers.</p>
+                    <ul class="space-y-3 p-4 bg-gray-50 rounded-lg">
+                        <li class="p-3 bg-white rounded-lg shadow flex justify-between items-center"><span>- Bio Lab Notes (Pending)</span> <div class="space-x-2"><button class="text-green-500 hover:text-green-700">Approve</button><button class="text-red-500 hover:text-red-700">Reject</button></div></li>
+                        <li class="p-3 bg-white rounded-lg shadow flex justify-between items-center"><span>- History Paper Draft</span> <div class="space-x-2"><button class="text-green-500 hover:text-green-700">Approve</button><button class="text-red-500 hover:text-red-700">Reject</button></div></li>
+                        <li class="p-3 bg-white rounded-lg shadow flex justify-between items-center"><span>- New Math Quiz</span> <div class="space-x-2"><button class="text-green-500 hover:text-green-700">Approve</button><button class="text-red-500 hover:text-red-700">Reject</button></div></li>
+                    </ul>
+                `;
+            } else if (section === 'stats') {
+                htmlContent = `
+                    <h2 class="text-2xl font-bold text-primary-blue mb-4">Usage Statistics</h2>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-6 bg-green-50 rounded-lg text-center"><p class="text-4xl font-extrabold text-green-600">850</p><p class="text-sm text-gray-600">Total Downloads This Month</p></div>
+                        <div class="p-6 bg-yellow-50 rounded-lg text-center"><p class="text-4xl font-extrabold text-yellow-600">12</p><p class="text-sm text-gray-600">Pending Submissions</p></div>
+                    </div>
+                    <p class="mt-4 text-gray-600">Showing key metrics for library management.</p>
+                `;
+            }
+            contentDiv.innerHTML = htmlContent;
+        }
+
+        // Simulates file upload (only for the form loaded by default or by showSection('upload'))
+        function handleUpload(event) {
+            event.preventDefault();
+            const title = document.getElementById('resource-title').value;
+            const messageElement = document.getElementById('upload-message');
+            
+            messageElement.classList.remove('hidden');
+            messageElement.textContent = `Resource "${title || 'Untitled'}" submitted for review successfully!`;
+            
+            setTimeout(() => {
+                messageElement.classList.add('hidden');
+            }, 3000);
+            
+            // Optionally clear the form here
+            // document.getElementById('resource-title').value = '';
+        }
+        
+        // Mobile Menu Toggle (Duplicated for single-file functionality)
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGlobal Hub | Categories</title>
+    <!-- 1. Load Tailwind CSS (for modern, responsive styling) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 2. Link to Custom Styles (needs styles.css file) -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', 
+                        'secondary-gray': '#f4f7f9',
+                        'accent-yellow': '#facc15',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script>
+        // --- Resource Data Model (Mock Data) ---
+        const resources = [
+            { type: 'studyguide', title: 'Calculus I: Exam Formula Sheet', author: 'Dr. A. Mathison', description: 'A concise, printable guide covering essential limits, derivatives, and integration rules for beginners.', tag: 'Math', color: 'green' },
+            { type: 'textbook', title: 'Modern Web Development (2024 Ed.)', author: 'J. Code & S. Design', description: 'Comprehensive introduction to HTML5, CSS3, JavaScript, and modern front-end frameworks like React.', tag: 'Programming', color: 'red' },
+            { type: 'research', title: 'AI Ethics in Education', author: 'Institute of Learning', description: 'An academic analysis of the ethical implications of using large language models in K-12 schooling.', tag: 'Technology', color: 'purple' },
+            { type: 'ebook', title: 'Global History: 1900-Present', author: 'P. Historian', description: 'A dynamic e-book covering major global events, conflicts, and socio-economic shifts of the 20th and 21st centuries.', tag: 'History', color: 'yellow' },
+            
+            // Additional resources for robust filtering
+            { type: 'studyguide', title: 'Biology: Cell Structure Review', author: 'S. Biologist', description: 'Detailed notes and diagrams on eukaryotic and prokaryotic cell components and functions.', tag: 'Science', color: 'green' },
+            { type: 'textbook', title: 'Advanced Thermodynamics', author: 'Prof. Heat', description: 'In-depth coverage of thermal physics, energy transfer, and entropy calculations.', tag: 'Physics', color: 'red' },
+            { type: 'research', title: 'Quantum Computing Fundamentals', author: 'T. Qubit', description: 'Review of the latest research on quantum gates and algorithm design.', tag: 'Programming', color: 'purple' },
+            { type: 'ebook', title: 'The Art of Public Speaking', author: 'R. Voice', description: 'Techniques for improving presentation skills, voice modulation, and audience engagement.', tag: 'Communication', color: 'yellow' },
+        ];
+
+        // --- Core Filtering Logic ---
+        function initializeCategoriesPage() {
+            // 1. Get the filter parameter from the URL (?type=...)
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterType = urlParams.get('type'); // e.g., 'studyguide', 'textbook', etc.
+
+            const resourceListContainer = document.getElementById('resource-list');
+            const pageTitleElement = document.getElementById('page-title');
+            
+            let filteredResources = resources;
+            let displayTitle = "All Available Resources";
+
+            if (filterType) {
+                // Filter the resources based on the URL parameter
+                filteredResources = resources.filter(res => res.type === filterType);
+                
+                // Capitalize the filter type for the title
+                displayTitle = `Browsing: ${filterType.charAt(0).toUpperCase() + filterType.slice(1)}s`;
+            }
+
+            pageTitleElement.textContent = displayTitle;
+            resourceListContainer.innerHTML = ''; // Clear existing content
+
+            // 2. Render the filtered resources
+            if (filteredResources.length === 0) {
+                resourceListContainer.innerHTML = `
+                    <p class="text-gray-500 text-lg col-span-full py-12 text-center">
+                        No resources found for this category. <a href="categories.html" class="text-primary-blue hover:underline font-semibold">Browse All</a>.
+                    </p>
+                `;
+                return;
+            }
+
+            filteredResources.forEach(resource => {
+                const cardHtml = `
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 flex flex-col justify-between resource-card border-t-4 border-${resource.color}-500">
+                        <div>
+                            <span class="text-xs font-semibold px-2 py-0.5 rounded-full bg-${resource.color}-100 text-${resource.color}-800 mb-2 inline-block">${resource.type.charAt(0).toUpperCase() + resource.type.slice(1)}</span>
+                            <span class="text-xs font-medium text-gray-500 ml-2">#${resource.tag}</span>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2 mt-1">${resource.title}</h3>
+                            <p class="text-sm text-gray-600 mb-4 line-clamp-3">${resource.description}</p>
+                        </div>
+                        <div class="mt-auto">
+                            <p class="text-sm text-gray-500 mb-2">Author: ${resource.author}</p>
+                            <a href="#" class="inline-block w-full text-center py-2 bg-primary-blue text-white rounded-lg text-sm font-semibold hover:bg-blue-800 transition duration-300">Download/View</a>
+                        </div>
+                    </div>
+                `;
+                resourceListContainer.innerHTML += cardHtml;
+            });
+        }
+
+        // Run the filtering logic when the page loads
+        document.addEventListener('DOMContentLoaded', initializeCategoriesPage);
+    </script>
+</head>
+<body class="bg-secondary-gray min-h-screen font-sans">
+
+    <!-- Header & Navigation Bar -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <div class="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-primary-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5l8 4.5v5l-8 4.5-8-4.5v-5l8-4.5zM12 6.5L4 11M12 6.5v12M20 11l-8-4.5"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11l-4 2.5-4-2.5"/>
+                </svg>
+                <span class="text-2xl font-extrabold text-primary-blue">EduGlobal Hub</span>
+            </div>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex space-x-6 text-gray-600 font-medium">
+                <a href="index.html" class="hover:text-primary-blue transition duration-150">Home</a>
+                <a href="categories.html" class="text-primary-blue border-b-2 border-primary-blue pb-1 transition duration-150">Categories</a>
+                <a href="admin.html" class="hover:text-primary-blue transition duration-150">Teachers/Admin</a>
+            </nav>
+
+            <!-- Search Bar (Desktop) -->
+            <div class="hidden md:block w-96">
+                <div class="relative">
+                    <input type="text" placeholder="Search resources, topics, or authors..." class="w-full py-2 pl-10 pr-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- User Menu & Mobile Button -->
+            <div class="flex items-center space-x-4">
+                <a href="profile.html" class="bg-primary-blue text-white p-2 rounded-full hover:bg-blue-800 transition duration-150" title="Profile">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </a>
+                
+                <!-- Mobile Menu Button - No implementation needed as the JS is inside -->
+                <button id="mobile-menu-button" class="md:hidden text-gray-600 hover:text-primary-blue focus:outline-none">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden px-4 pt-2 pb-4 space-y-1 bg-white border-t">
+            <input type="text" placeholder="Search resources..." class="w-full py-2 px-3 border border-gray-300 rounded-lg focus:ring-primary-blue focus:border-primary-blue mb-2">
+            <a href="index.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Home</a>
+            <a href="categories.html" class="block px-3 py-2 rounded-md text-base font-medium text-primary-blue bg-blue-50">Categories</a>
+            <a href="admin.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Teachers/Admin</a>
+            <a href="profile.html" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">My Profile</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Dynamic Header Section -->
+        <section class="mb-8">
+            <nav class="text-sm text-gray-500 mb-2">
+                <a href="index.html" class="hover:underline">Home</a> &gt; <span class="font-medium text-gray-700">Categories</span>
+            </nav>
+            <h1 id="page-title" class="text-4xl font-extrabold text-gray-800 border-l-4 border-primary-blue pl-4">All Available Resources</h1>
+            <p class="text-gray-600 mt-2">Filter and browse the extensive library of materials.</p>
+        </section>
+
+        <!-- Filtering and Search Bar -->
+        <section class="mb-8 p-4 bg-white rounded-xl shadow-md flex flex-col md:flex-row gap-4 items-center">
+            
+            <div class="relative w-full md:w-1/3">
+                <select id="type-filter" class="w-full py-2 pl-4 pr-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue appearance-none transition duration-150">
+                    <option value="">Filter by Type...</option>
+                    <option value="studyguide">Study Guides</option>
+                    <option value="textbook">Textbooks</option>
+                    <option value="research">Research Papers</option>
+                    <option value="ebook">E-Books</option>
+                </select>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </div>
+
+            <div class="relative w-full md:w-2/3">
+                <input type="text" placeholder="Search by title, author, or keyword..." class="w-full py-2 pl-10 pr-4 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition duration-150">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+            </div>
+        </section>
+
+
+        <!-- Resource Listing Area -->
+        <section class="mb-12">
+            <div id="resource-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Dynamic resource cards will be injected here by the JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Call to Action for Admin -->
+        <section class="bg-gray-200 p-6 rounded-xl text-center shadow-inner">
+            <h3 class="text-xl font-bold text-gray-700">Can't find what you need?</h3>
+            <p class="text-gray-600 mt-1 mb-3">Suggest new content or check the Admin portal for new additions.</p>
+            <a href="admin.html" class="inline-block bg-accent-yellow text-primary-blue font-bold px-6 py-2 rounded-lg hover:bg-yellow-400 transition duration-300 shadow-md">Go to Admin/Suggest</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12 py-8">
+        <div class="container mx-auto px-4 text-center text-sm">
+            <p>&copy; 2024 EduGlobal Hub. All rights reserved.</p>
+            <div class="space-x-4 mt-2">
+                <a href="#" class="hover:text-primary-blue">About</a>
+                <a href="#" class="hover:text-primary-blue">Privacy Policy</a>
+                <a href="#" class="hover:text-primary-blue">Contact</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

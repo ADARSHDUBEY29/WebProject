@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGlobal Hub | Login</title>
+    <!-- Load Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to custom styles for global tweaks -->
+    <link rel="stylesheet" href="styles.css">
+
+    <script>
+        // Tailwind Configuration
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af', 
+                        'secondary-gray': '#f4f7f9',
+                        'accent-yellow': '#facc15',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+
+        // --- Login Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const loginForm = document.getElementById('login-form');
+            const messageBox = document.getElementById('message-box');
+
+            // If the user is already logged in, redirect them immediately to the homepage.
+            if (sessionStorage.getItem('isLoggedIn') === 'true') {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loginForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Reset message box state
+                messageBox.classList.add('hidden');
+
+                // Simple hardcoded check: Use ANY email and the password 'admin'
+                if (password === 'admin') {
+                    // Successful login simulation
+                    sessionStorage.setItem('isLoggedIn', 'true');
+                    sessionStorage.setItem('userEmail', email);
+
+                    messageBox.textContent = 'Login successful! Redirecting...';
+                    messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                    messageBox.classList.add('bg-green-100', 'text-green-700');
+
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 1000);
+
+                } else {
+                    // Failed login simulation
+                    messageBox.textContent = 'Login failed. Please use password: admin.';
+                    messageBox.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                    messageBox.classList.add('bg-red-100', 'text-red-700');
+                }
+            });
+        });
+    </script>
+</head>
+<body class="bg-secondary-gray min-h-screen flex items-center justify-center p-4 font-sans">
+
+    <div class="w-full max-w-md bg-white p-8 rounded-xl shadow-2xl">
+        <!-- Logo -->
+        <div class="text-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto text-primary-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.5l8 4.5v5l-8 4.5-8-4.5v-5l8-4.5zM12 6.5L4 11M12 6.5v12M20 11l-8-4.5"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11l-4 2.5-4-2.5"/>
+            </svg>
+            <h1 class="text-3xl font-bold text-gray-800 mt-2">EduGlobal Hub</h1>
+            <p class="text-gray-500">Secure Access Portal</p>
+        </div>
+
+        <!-- Message Box -->
+        <div id="message-box" class="hidden p-3 mb-4 rounded-lg text-sm font-medium" role="alert">
+            <!-- Messages appear here -->
+        </div>
+
+        <form id="login-form">
+            <div class="mb-5">
+                <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="student@example.com" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition duration-150" required>
+            </div>
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                <input type="password" id="password" name="password" placeholder="••••••••" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-blue focus:border-primary-blue transition duration-150" required>
+            </div>
+            
+            <button type="submit" class="w-full py-2.5 bg-primary-blue text-white font-semibold rounded-lg hover:bg-blue-800 transition duration-300 shadow-md">
+                Log In
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-gray-500 mt-6">
+            <span class="font-bold">Test Credentials:</span> Use any email and password: <code class="bg-gray-100 p-1 rounded">admin</code>
+        </p>
+    </div>
+</body>
+</html>
